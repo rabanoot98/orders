@@ -1,0 +1,34 @@
+# Keeps legacy/ (the copies for old iPads on iOS 12) in step with the main files.
+name: Build legacy copies
+
+on:
+  push:
+    branches: [main]
+    paths: ['app.js', 'lib.js', 'admin.js', 'pwa-install.js', 'scripts/build-legacy.mjs', 'package*.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legacy-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build:legacy
+      - name: Commit changed copies
+        run: |
+          git add legacy
+          if git diff --cached --quiet; then echo "legacy/ is up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild legacy/ for old iPads"
+          git push
