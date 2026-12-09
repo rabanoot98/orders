@@ -4,6 +4,13 @@
   const installButton = document.getElementById('pwaInstall');
   const menuButton = document.getElementById('pwaMenuInstall');
   const help = document.getElementById('pwaHelp');
+  // <dialog> arrived in iOS 15.4: on older Safari, open and close it by hand (see pwa.css).
+  if (typeof help.showModal !== 'function') {
+    help.classList.add('dialog-fallback');
+    help.showModal = () => help.setAttribute('open', '');
+    help.close = () => help.removeAttribute('open');
+    Object.defineProperty(help, 'open', { get: () => help.hasAttribute('open') });
+  }
   const standalone = window.matchMedia('(display-mode: standalone)');
   const ua = navigator.userAgent;
   const isIOS = /iPad|iPhone|iPod/.test(ua)

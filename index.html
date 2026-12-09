@@ -12,7 +12,23 @@
 <meta name="theme-color" content="#1c1c2e">
 <link rel="stylesheet" href="styles.css?v=20261123-dashboard">
 <link rel="stylesheet" href="pwa.css?v=20261105-pwa">
-<script src="pwa-install.js?v=20261105-pwa" defer></script>
+<link rel="stylesheet" href="legacy.css?v=20261209-ios12">
+<script>
+// Old browsers (e.g. iPads stuck on iOS 12): see legacy.css and the end of <body>.
+(function () {
+  var html = document.documentElement;
+  try { new Function('var a; return a?.b ?? 0'); } catch (e) { window.LEGACY_JS = true; }
+  var box = document.createElement('div');
+  box.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+  box.appendChild(document.createElement('div'));
+  box.appendChild(document.createElement('div'));
+  html.appendChild(box);
+  if (box.scrollHeight !== 1) html.className += ' no-flexgap';
+  html.removeChild(box);
+})();
+</script>
+<script src="polyfills.js?v=20261209-ios12"></script>
+<script src="pwa-install.js?v=20261105-pwa" defer data-legacy></script>
 </head>
 <body>
 
@@ -405,6 +421,19 @@
 </dialog>
 
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261123-dashboard"></script>
+<script type="module" src="app.js?v=20261123-dashboard" data-legacy></script>
+<script>
+// Browsers that cannot read modern JavaScript (?. and ??) skip the scripts marked data-legacy
+// with a syntax error. They load the converted copies in legacy/ instead,
+// which the GitHub Action rebuilds on every push (npm run build:legacy).
+(function () {
+  if (!window.LEGACY_JS) return;
+  var tags = document.querySelectorAll('script[data-legacy]');
+  for (var i = 0; i < tags.length; i++) {
+    document.write('<script' + (tags[i].type ? ' type="' + tags[i].type + '"' : '')
+      + ' src="legacy/' + tags[i].getAttribute('src') + '"><\/script>');
+  }
+})();
+</script>
 </body>
 </html>

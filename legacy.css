@@ -1,0 +1,41 @@
+/* Spacing for browsers without "gap" in flexbox (iOS before 14.5, e.g. iPads on iOS 12).
+   index.html adds .no-flexgap to <html> only on such browsers; nothing here applies elsewhere.
+   Every flex rule with "gap" in styles.css or pwa.css needs a line here. */
+.no-flexgap .header-inner > * + * { margin-inline-start: 10px; }
+.no-flexgap .header-actions > * + * { margin-inline-start: 8px; }
+.no-flexgap .btn-block.google > * + * { margin-inline-start: 10px; }
+.no-flexgap .login-divider > * + * { margin-inline-start: 10px; }
+.no-flexgap .search-bar > * + * { margin-inline-start: 10px; }
+.no-flexgap .categories > * + * { margin-inline-end: 8px; }
+.no-flexgap .products-list > * + * { margin-top: 9px; }
+.no-flexgap .product-card > * + * { margin-inline-start: 10px; }
+.no-flexgap .qty-control > * + * { margin-inline-start: 4px; }
+.no-flexgap .cart-item > * + * { margin-inline-start: 10px; }
+.no-flexgap .cart-item-controls > * + * { margin-inline-start: 4px; }
+.no-flexgap .confirm-actions > * + * { margin-top: 9px; }
+.no-flexgap .admin-tabs > * + * { margin-inline-start: 6px; }
+.no-flexgap .admin-toolbar > * { margin-bottom: 8px; margin-inline-end: 8px; }
+.no-flexgap .toolbar-btns > * { margin-bottom: 6px; margin-inline-end: 6px; }
+.no-flexgap .order-head > * + * { margin-inline-start: 10px; }
+.no-flexgap .order-item-row > * + * { margin-inline-start: 8px; }
+.no-flexgap .cert-row > * + * { margin-inline-start: 8px; }
+.no-flexgap .order-actions > * { margin-bottom: 8px; margin-inline-end: 8px; }
+.no-flexgap .order-note-line > * + * { margin-inline-start: 8px; }
+.no-flexgap .user-row > * + * { margin-inline-start: 10px; }
+.no-flexgap .inv-row > * + * { margin-inline-start: 10px; }
+.no-flexgap .inv-row.edit > * { margin-bottom: 8px; margin-inline-end: 8px; }
+.no-flexgap .inv-edit-main > * + * { margin-inline-start: 8px; }
+.no-flexgap .inv-edit-side > * + * { margin-inline-start: 10px; }
+.no-flexgap .inv-limit > * + * { margin-inline-start: 6px; }
+.no-flexgap .inv-exp > * + * { margin-inline-start: 6px; }
+.no-flexgap .modal-check > * + * { margin-inline-start: 8px; }
+.no-flexgap .rc-check > * + * { margin-inline-start: 8px; }
+.no-flexgap .pwa-banner-actions > * + * { margin-inline-start: 10px; }
+.no-flexgap .pwa-dialog-heading > * + * { margin-inline-start: 8px; }
+
+/* Exceptions the simple rules above would get wrong. */
+.no-flexgap .inv-row.edit > * + * { margin-inline-start: 0; }
+.no-flexgap .inv-row.edit > .inv-edit-side { margin-right: auto; }
+@media (max-width: 380px) {
+  .no-flexgap .order-note-line > * + * { margin-inline-start: 0; margin-top: 8px; }
+}

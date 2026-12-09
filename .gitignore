@@ -4,3 +4,6 @@ supabase/.branches/
 
 # הגדרות כלי פיתוח מקומיים
 .codex/
+
+# תלויות של סקריפט ההמרה ל-iOS 12
+node_modules/

@@ -51,6 +51,7 @@ header {
   background: var(--primary);
   color: white;
   padding: 12px 16px;
+  position: -webkit-sticky; /* iOS 12 */
   position: sticky;
   top: 0;
   z-index: 100;
@@ -352,8 +353,8 @@ input.qty-display:focus { outline: 1px solid var(--accent2); border-radius: 4px;
 
 /* ── CART DRAWER ── */
 .cart-overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,.45); z-index: 200; backdrop-filter: blur(2px);
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  background: rgba(0,0,0,.45); z-index: 200; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
 }
 .cart-overlay.open { display: block; }
 .cart-drawer {
@@ -424,9 +425,9 @@ body[data-wh] .submit-btn { background: var(--wh-accent); }
 
 /* ── SUPPLIER CERT MODAL ── */
 .confirm-overlay {
-  display: none; position: fixed; inset: 0;
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0;
   background: rgba(0,0,0,.55); z-index: 300;
-  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
   align-items: center; justify-content: center; padding: 18px;
 }
 .confirm-overlay.open { display: flex; }
@@ -518,7 +519,7 @@ body[data-wh] .submit-btn { background: var(--wh-accent); }
 .dashboard-metric { display: grid; gap: 4px; }
 .dashboard-metric:first-child { background: var(--primary); color: white; border-color: var(--primary); }
 .dashboard-metric span { font-size: .83rem; }
-.dashboard-metric strong { font-size: clamp(1.3rem, 4vw, 2rem); font-variant-numeric: tabular-nums; }
+.dashboard-metric strong { font-size: 1.6rem; font-size: clamp(1.3rem, 4vw, 2rem); font-variant-numeric: tabular-nums; }
 .dashboard-panel { margin-bottom: 16px; }
 .dashboard-panel h4 { font-size: 1.1rem; }
 .dashboard-panel p { color: #5d5d73; font-size: .85rem; margin-top: 4px; }
@@ -559,7 +560,7 @@ body[data-wh] .submit-btn { background: var(--wh-accent); }
 .dashboard-table thead { background: #f4f3f7; }
 .dashboard-table td:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
 .dashboard-panel .dashboard-empty { padding-block: 14px; }
-#dashboardStatus:not(:empty) { margin-block: 12px; }
+#dashboardStatus:not(:empty) { margin-top: 12px; margin-bottom: 12px; }
 @media (max-width: 540px) {
   .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -750,7 +751,7 @@ input[type="number"]::placeholder { color: var(--text-light); opacity: 1; }
 .add-item-row input { width: 64px; padding: 8px 4px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font: inherit; }
 .add-item-row button { border: 0; border-radius: 8px; padding: 9px 12px; background: var(--success); color: white; font: 700 .78rem 'Heebo', sans-serif; cursor: pointer; }
 .add-item-row button:disabled { opacity: .4; cursor: not-allowed; }
-.inv-row.clickable { cursor: pointer; border-radius: 8px; padding-inline: 6px; transition: background .15s; }
+.inv-row.clickable { cursor: pointer; border-radius: 8px; padding-left: 6px; padding-right: 6px; transition: background .15s; }
 .inv-row.clickable:hover { background: #f2f1ed; }
 .inv-name { flex: 1; min-width: 0; }
 .inv-stock { font-weight: 800; }
@@ -899,6 +900,9 @@ body.dragging-active .inv-row:not(.dragging) { transition: transform .12s ease; 
   font: inherit; font-weight: 800; background: #fff;
 }
 .warehouse-name-input:focus { outline: 2px solid color-mix(in srgb, var(--accent2) 20%, transparent); }
+@supports not (color: color-mix(in srgb, red 20%, transparent)) {
+  .warehouse-name-input:focus { outline: 2px solid var(--accent2); }
+}
 
 .inventory-modal-card {
   width: min(92vw, 470px); max-height: 90vh; overflow-y: auto;
